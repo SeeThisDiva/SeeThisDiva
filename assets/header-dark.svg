@@ -3,14 +3,105 @@
     <clipPath id="card-clip">
       <rect x="0" y="0" width="840" height="168" rx="10"/>
     </clipPath>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="50%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <radialGradient id="orb-pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-lavender" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-peach" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#fed7aa" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sparkle" d="M 0 -9 C 1.2 -2.6 2.6 -1.2 9 0 C 2.6 1.2 1.2 2.6 0 9 C -1.2 2.6 -2.6 1.2 -9 0 C -2.6 -1.2 -1.2 -2.6 0 -9 Z"/>
   </defs>
+
+  <style><![CDATA[
+    .orb-a {
+      animation: driftA 12s ease-in-out infinite alternate;
+    }
+    .orb-b {
+      animation: driftB 15s ease-in-out infinite alternate;
+    }
+    .orb-c {
+      animation: driftA 14s ease-in-out -4s infinite alternate-reverse;
+    }
+    .bar {
+      animation: shimmer 6s ease-in-out infinite alternate;
+    }
+    .cursor {
+      animation: blink 1.2s steps(2, start) infinite;
+    }
+    .sp {
+      transform-origin: 0 0;
+    }
+    .sp-1 { animation: twinkle 3.6s ease-in-out infinite; }
+    .sp-2 { animation: twinkle 4.2s ease-in-out 0.9s infinite; }
+    .sp-3 { animation: twinkle 3.2s ease-in-out 1.7s infinite; }
+    .sp-4 { animation: twinkle 4.6s ease-in-out 0.4s infinite; }
+    .sp-5 { animation: twinkle 3.8s ease-in-out 2.3s infinite; }
+
+    @keyframes driftA {
+      0% { transform: translate(0px, 0px); }
+      100% { transform: translate(28px, -14px); }
+    }
+    @keyframes driftB {
+      0% { transform: translate(0px, 0px); }
+      100% { transform: translate(-24px, 16px); }
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-a, .orb-b, .orb-c, .bar, .cursor, .sp-1, .sp-2, .sp-3, .sp-4, .sp-5 {
+        animation: none !important;
+      }
+    }
+  ]]></style>
+
   <rect x="0.5" y="0.5" width="839" height="167" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
   <g clip-path="url(#card-clip)">
-    <rect x="0" y="0" width="4" height="84" fill="#dea584"/>
-    <rect x="0" y="84" width="4" height="84" fill="#3572A5"/>
+    <circle class="orb-a" cx="140" cy="40" r="150" fill="url(#orb-pink)"/>
+    <circle class="orb-b" cx="700" cy="130" r="175" fill="url(#orb-lavender)"/>
+    <circle class="orb-c" cx="460" cy="20" r="140" fill="url(#orb-peach)"/>
+    <rect class="bar" x="0" y="0" width="4" height="168" fill="url(#accent-grad)"/>
+  </g>
+
+  <g transform="translate(252, 30) scale(0.95)">
+    <use href="#sparkle" class="sp sp-1" fill="#fbcfe8"/>
+  </g>
+  <g transform="translate(248, 134) scale(0.65)">
+    <use href="#sparkle" class="sp sp-2" fill="#ddd6fe"/>
+  </g>
+  <g transform="translate(804, 28) scale(1.0)">
+    <use href="#sparkle" class="sp sp-3" fill="#fde68a"/>
+  </g>
+  <g transform="translate(814, 84) scale(0.55)">
+    <use href="#sparkle" class="sp sp-4" fill="#bae6fd"/>
+  </g>
+  <g transform="translate(784, 142) scale(0.75)">
+    <use href="#sparkle" class="sp sp-5" fill="#f9a8d4"/>
   </g>
 
   <text x="36" y="54" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">~/seethisdiva</text>
+  <rect class="cursor" x="144" y="42" width="7" height="14" rx="1.5" fill="#f9a8d4"/>
   <text x="36" y="96" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5">SeeThisDiva</text>
   <text x="36" y="128" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">I build stuff</text>
 
