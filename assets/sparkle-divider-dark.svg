@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 40" width="100%" aria-hidden="true">
+  <style><![CDATA[
+    .sp { transform-origin: 0 0; }
+    .sp-1 { animation: twinkle 3.6s ease-in-out 0.0s infinite; }
+    .sp-2 { animation: twinkle 3.2s ease-in-out 1.1s infinite; }
+    .sp-3 { animation: twinkle 4.1s ease-in-out 0.5s infinite; }
+    .sp-4 { animation: twinkle 3.8s ease-in-out 1.9s infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.72); }
+      50% { opacity: 1; transform: scale(1.14); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sp { animation: none !important; }
+    }
+  ]]></style>
+  <g transform="translate(200.0,22.0) scale(5.2)"><path class="sp sp-1" d="M 0 -1 C 0.16 -0.30 0.30 -0.16 1 0 C 0.30 0.16 0.16 0.30 0 1 C -0.16 0.30 -0.30 0.16 -1 0 C -0.30 -0.16 -0.16 -0.30 0 -1 Z" fill="#FFC9DC"/></g>
+  <g transform="translate(280.0,15.0) scale(6.8)"><path class="sp sp-2" d="M 0 -1 C 0.16 -0.30 0.30 -0.16 1 0 C 0.30 0.16 0.16 0.30 0 1 C -0.16 0.30 -0.30 0.16 -1 0 C -0.30 -0.16 -0.16 -0.30 0 -1 Z" fill="#C9E8FA"/></g>
+  <g transform="translate(360.0,23.0) scale(5.8)"><path class="sp sp-3" d="M 0 -1 C 0.16 -0.30 0.30 -0.16 1 0 C 0.30 0.16 0.16 0.30 0 1 C -0.16 0.30 -0.30 0.16 -1 0 C -0.30 -0.16 -0.16 -0.30 0 -1 Z" fill="#FFEAB0"/></g>
+  <g transform="translate(440.0,16.0) scale(4.8)"><path class="sp sp-4" d="M 0 -1 C 0.16 -0.30 0.30 -0.16 1 0 C 0.30 0.16 0.16 0.30 0 1 C -0.16 0.30 -0.30 0.16 -1 0 C -0.30 -0.16 -0.16 -0.30 0 -1 Z" fill="#CDF0DA"/></g>
+</svg>
