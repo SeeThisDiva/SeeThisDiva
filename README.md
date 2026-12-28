@@ -29,3 +29,11 @@
   <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
   <img alt="Tech stack: Rust, Python, FastAPI, Flask, SQLite, scikit-learn, pytest, Docker, Linux, GitHub Actions" src="assets/stack-dark.svg" width="100%" />
 </picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ribbon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/ribbon-light.svg" />
+  <img alt="Soft pastel animated wave divider" src="assets/ribbon-dark.svg" width="100%" />
+</picture>
