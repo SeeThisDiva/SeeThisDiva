@@ -11,9 +11,9 @@
 - **[regressor](https://github.com/SeeThisDiva/regressor)**: finds real slowdowns in noisy CI benchmarks.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sparkle-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/sparkle-divider-light.svg" />
-  <img alt="" src="assets/sparkle-divider-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sparkle-divider-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sparkle-divider-light.svg?v=3" />
+  <img alt="" src="assets/sparkle-divider-light.svg?v=3" width="100%" />
 </picture>
 
 ### Security, networking and tools
@@ -31,7 +31,7 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ribbon-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/ribbon-light.svg?v=2" />
-  <img alt="" src="assets/ribbon-light.svg?v=2" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ribbon-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/ribbon-light.svg?v=3" />
+  <img alt="" src="assets/ribbon-light.svg?v=3" width="100%" />
 </picture>

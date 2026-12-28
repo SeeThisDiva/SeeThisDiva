@@ -286,8 +286,58 @@ def build_header_svg(
     )
 
 
+def _peeking_cloud(cx: float = 320.0, cy: float = 28.0, scale: float = 0.44) -> str:
+    """Matching lavender cloud peeking up over the bottom edge, blinking every 6s."""
+    face_ink = "#4A3556"
+    cloud_fill = "#DCD2FA"
+    cheek_fill = "#F7A8C4"
+    return "\n  ".join(
+        [
+            "<!-- Peeking lavender cloud -->",
+            '<g clip-path="url(#peek-clip)">',
+            f'  <g transform="translate({cx:.1f},{cy:.1f}) scale({scale:.3f})">',
+            f'    <rect x="-64" y="-4" width="128" height="44" rx="22" fill="{cloud_fill}"/>',
+            f'    <circle cx="-39" cy="-1" r="26" fill="{cloud_fill}"/>',
+            f'    <circle cx="-11" cy="-24" r="30" fill="{cloud_fill}"/>',
+            f'    <circle cx="22" cy="-15" r="25" fill="{cloud_fill}"/>',
+            f'    <circle cx="42" cy="4" r="23" fill="{cloud_fill}"/>',
+            f'    <g transform="translate(-21,4)"><circle class="peek-eye" cx="0" cy="0" r="5.6" fill="{face_ink}"/></g>',
+            f'    <g transform="translate(21,4)"><circle class="peek-eye" cx="0" cy="0" r="5.6" fill="{face_ink}"/></g>',
+            f'    <ellipse cx="-37" cy="15" rx="8.5" ry="4.8" fill="{cheek_fill}"/>',
+            f'    <ellipse cx="37" cy="15" rx="8.5" ry="4.8" fill="{cheek_fill}"/>',
+            f'    <path d="M -9.5 14.5 Q 0 24.5 9.5 14.5" fill="none" stroke="{face_ink}" stroke-width="3.6" stroke-linecap="round"/>',
+            "  </g>",
+            "</g>",
+        ]
+    )
+
+
+def _sleepy_cloud(cx: float = 668.0, cy: float = 54.0, scale: float = 0.42) -> str:
+    """Static sleepy lavender cloud with closed eyes resting on the ribbon."""
+    face_ink = "#4A3556"
+    cloud_fill = "#DCD2FA"
+    cheek_fill = "#F7A8C4"
+    return "\n  ".join(
+        [
+            "<!-- Static sleepy lavender cloud -->",
+            f'<g id="sleepy-cloud" transform="translate({cx:.1f},{cy:.1f}) scale({scale:.3f})">',
+            f'  <rect x="-64" y="-4" width="128" height="44" rx="22" fill="{cloud_fill}"/>',
+            f'  <circle cx="-39" cy="-1" r="26" fill="{cloud_fill}"/>',
+            f'  <circle cx="-11" cy="-24" r="30" fill="{cloud_fill}"/>',
+            f'  <circle cx="22" cy="-15" r="25" fill="{cloud_fill}"/>',
+            f'  <circle cx="42" cy="4" r="23" fill="{cloud_fill}"/>',
+            f'  <path d="M -28 2 Q -21 9 -14 2" fill="none" stroke="{face_ink}" stroke-width="4.2" stroke-linecap="round"/>',
+            f'  <path d="M 14 2 Q 21 9 28 2" fill="none" stroke="{face_ink}" stroke-width="4.2" stroke-linecap="round"/>',
+            f'  <ellipse cx="-37" cy="15" rx="8.5" ry="4.8" fill="{cheek_fill}"/>',
+            f'  <ellipse cx="37" cy="15" rx="8.5" ry="4.8" fill="{cheek_fill}"/>',
+            f'  <path d="M -7 16 Q 0 21 7 16" fill="none" stroke="{face_ink}" stroke-width="3.6" stroke-linecap="round"/>',
+            "</g>",
+        ]
+    )
+
+
 def build_sparkle_divider_svg(theme_name: str) -> str:
-    """Transparent 640x40 divider with 4 staggered twinkling four-point sparkles."""
+    """Transparent 640x40 divider with 4 twinkling sparkles and a peeking blinking cloud."""
     if theme_name == "light":
         colors = ["#F7A8C4", "#C9E8FA", "#FFEAB0", "#DCD2FA"]
         min_opacity = "0.35"
@@ -297,10 +347,10 @@ def build_sparkle_divider_svg(theme_name: str) -> str:
 
     # (cx, cy, radius, duration_s, delay_s)
     specs = [
-        (200.0, 22.0, 5.2, 3.6, 0.0),
-        (280.0, 15.0, 6.8, 3.2, 1.1),
-        (360.0, 23.0, 5.8, 4.1, 0.5),
-        (440.0, 16.0, 4.8, 3.8, 1.9),
+        (186.0, 21.0, 5.0, 3.6, 0.0),
+        (246.0, 14.0, 6.2, 3.2, 1.1),
+        (394.0, 22.0, 5.6, 4.1, 0.5),
+        (454.0, 15.0, 4.6, 3.8, 1.9),
     ]
 
     rules = ["    .sp { transform-origin: 0 0; }"]
@@ -317,22 +367,180 @@ def build_sparkle_divider_svg(theme_name: str) -> str:
     style_block = (
         "  <style><![CDATA[\n"
         + "\n".join(rules)
-        + "\n    @keyframes twinkle {\n"
+        + "\n    .peek-eye {\n"
+        + "      transform-origin: 0 0;\n"
+        + "      animation: peekBlink 6s ease-in-out infinite;\n"
+        + "    }\n"
+        + "    @keyframes twinkle {\n"
         + f"      0%, 100% {{ opacity: {min_opacity}; transform: scale(0.72); }}\n"
         + "      50% { opacity: 1; transform: scale(1.14); }\n"
         + "    }\n"
+        + "    @keyframes peekBlink {\n"
+        + "      0%, 92%, 100% { transform: scaleY(1); }\n"
+        + "      95% { transform: scaleY(0.12); }\n"
+        + "      98% { transform: scaleY(1); }\n"
+        + "    }\n"
         + "    @media (prefers-reduced-motion: reduce) {\n"
-        + "      .sp { animation: none !important; }\n"
+        + "      .sp, .peek-eye { animation: none !important; }\n"
         + "    }\n"
         + "  ]]></style>\n"
+    )
+
+    defs_block = (
+        "  <defs>\n"
+        '    <clipPath id="peek-clip"><rect x="0" y="0" width="640" height="40"/></clipPath>\n'
+        "  </defs>\n"
     )
 
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 40" width="100%" '
         'aria-hidden="true">\n'
+        f"{defs_block}"
         f"{style_block}"
         + "\n".join(nodes)
-        + "\n</svg>\n"
+        + f"\n  {_peeking_cloud(320.0, 28.0, 0.44)}\n"
+        "</svg>\n"
+    )
+
+
+def build_ribbon_svg(theme_name: str, font_600: FontOutlineRenderer) -> str:
+    """840x96 pastel wave ribbon with static sparkles/pearls, static sleepy cloud, and drifting z paths."""
+    if theme_name == "light":
+        w1_mid = "#76597F"
+        w1_op, w2_op, w3_op = "0.48", "0.46", "0.42"
+        w1_sw, w2_sw, w3_sw = "0.7", "0.88", "0.92"
+        pearl_colors = ["#F7A8C4", "#DCD2FA", "#FFEAB0", "#C9E8FA", "#FFC9DC", "#CDF0DA"]
+        star_colors = ["#F7A8C4", "#76597F", "#FFEAB0", "#C9E8FA", "#F7A8C4", "#DCD2FA", "#CDF0DA"]
+        z_color = "#76597F"
+    else:
+        w1_mid = "#D5C2E8"
+        w1_op, w2_op, w3_op = "0.24", "0.24", "0.20"
+        w1_sw, w2_sw, w3_sw = "0.72", "0.86", "0.90"
+        pearl_colors = ["#FFC9DC", "#DCD2FA", "#FFEAB0", "#C9E8FA", "#F7A8C4", "#CDF0DA"]
+        star_colors = ["#F7A8C4", "#DCD2FA", "#FFEAB0", "#C9E8FA", "#FFC9DC", "#D5C2E8", "#CDF0DA"]
+        z_color = "#D5C2E8"
+
+    pearl_specs = [
+        (122, 28, 2.6),
+        (294, 48, 2.2),
+        (446, 24, 2.8),
+        (588, 44, 2.3),
+        (774, 30, 2.5),
+        (364, 64, 2.0),
+    ]
+    star_specs = [
+        (86, 30, 0.85),
+        (216, 18, 0.62),
+        (342, 34, 0.95),
+        (492, 54, 0.70),
+        (618, 22, 0.82),
+        (792, 52, 0.68),
+        (174, 58, 0.55),
+    ]
+
+    pearls = "\n    ".join(
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}"/>'
+        for (cx, cy, r), col in zip(pearl_specs, pearl_colors)
+    )
+    stars = "\n    ".join(
+        f'<g transform="translate({cx}, {cy}) scale({sc})"><use href="#star" fill="{col}"/></g>'
+        for (cx, cy, sc), col in zip(star_specs, star_colors)
+    )
+
+    z_specs = [
+        (698.0, 48.0, 11.0, 0.0),
+        (711.0, 35.0, 14.0, 1.6),
+        (727.0, 21.0, 17.0, 3.2),
+    ]
+    z_elements = "\n  ".join(
+        f'<g class="z-{idx}">{font_600.path_elements("z", zx, zy, zsize, z_color)}</g>'
+        for idx, (zx, zy, zsize, _) in enumerate(z_specs, start=1)
+    )
+
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 96" width="100%" aria-hidden="true">\n'
+        "  <defs>\n"
+        '    <linearGradient id="fade-h" x1="0" y1="0" x2="1" y2="0">\n'
+        '      <stop offset="0%" stop-color="#000000"/>\n'
+        '      <stop offset="8%" stop-color="#ffffff"/>\n'
+        '      <stop offset="92%" stop-color="#ffffff"/>\n'
+        '      <stop offset="100%" stop-color="#000000"/>\n'
+        "    </linearGradient>\n"
+        '    <mask id="edge-fade">\n'
+        '      <rect x="0" y="0" width="840" height="96" fill="url(#fade-h)"/>\n'
+        "    </mask>\n"
+        '    <linearGradient id="w1-stroke" x1="0" y1="0" x2="1" y2="0">\n'
+        '      <stop offset="0%" stop-color="#DCD2FA"/>\n'
+        f'      <stop offset="50%" stop-color="{w1_mid}"/>\n'
+        '      <stop offset="100%" stop-color="#DCD2FA"/>\n'
+        "    </linearGradient>\n"
+        '    <linearGradient id="w1-fill" x1="0" y1="0" x2="0" y2="1">\n'
+        f'      <stop offset="0%" stop-color="#DCD2FA" stop-opacity="{w1_op}"/>\n'
+        '      <stop offset="100%" stop-color="#DCD2FA" stop-opacity="0"/>\n'
+        "    </linearGradient>\n"
+        '    <linearGradient id="w2-stroke" x1="0" y1="0" x2="1" y2="0">\n'
+        '      <stop offset="0%" stop-color="#F7A8C4"/>\n'
+        '      <stop offset="50%" stop-color="#FFC9DC"/>\n'
+        '      <stop offset="100%" stop-color="#F7A8C4"/>\n'
+        "    </linearGradient>\n"
+        '    <linearGradient id="w2-fill" x1="0" y1="0" x2="0" y2="1">\n'
+        f'      <stop offset="0%" stop-color="#FFC9DC" stop-opacity="{w2_op}"/>\n'
+        '      <stop offset="100%" stop-color="#FFC9DC" stop-opacity="0"/>\n'
+        "    </linearGradient>\n"
+        '    <linearGradient id="w3-stroke" x1="0" y1="0" x2="1" y2="0">\n'
+        '      <stop offset="0%" stop-color="#FFEAB0"/>\n'
+        '      <stop offset="25%" stop-color="#F7A8C4"/>\n'
+        '      <stop offset="50%" stop-color="#C9E8FA"/>\n'
+        '      <stop offset="75%" stop-color="#CDF0DA"/>\n'
+        '      <stop offset="100%" stop-color="#FFEAB0"/>\n'
+        "    </linearGradient>\n"
+        '    <linearGradient id="w3-fill" x1="0" y1="0" x2="0" y2="1">\n'
+        f'      <stop offset="0%" stop-color="#C9E8FA" stop-opacity="{w3_op}"/>\n'
+        '      <stop offset="100%" stop-color="#C9E8FA" stop-opacity="0"/>\n'
+        "    </linearGradient>\n"
+        '    <path id="star" d="M 0 -8 C 1.1 -2.2 2.2 -1.1 8 0 C 2.2 1.1 1.1 2.2 0 8 C -1.1 2.2 -2.2 1.1 -8 0 C -2.2 -1.1 -1.1 -2.2 0 -8 Z"/>\n'
+        "  </defs>\n"
+        "  <style><![CDATA[\n"
+        "    .wave-1 { animation: slide 28s linear infinite; }\n"
+        "    .wave-2 { animation: slide 22s linear infinite; }\n"
+        "    .wave-3 { animation: slide 16s linear infinite; }\n"
+        "    .z-1 { animation: zDrift 4.8s ease-in-out 0.0s infinite; }\n"
+        "    .z-2 { animation: zDrift 4.8s ease-in-out 1.6s infinite; }\n"
+        "    .z-3 { animation: zDrift 4.8s ease-in-out 3.2s infinite; }\n"
+        "    @keyframes slide {\n"
+        "      from { transform: translateX(0px); }\n"
+        "      to { transform: translateX(-840px); }\n"
+        "    }\n"
+        "    @keyframes zDrift {\n"
+        "      0% { opacity: 0.15; transform: translate(0px, 4px); }\n"
+        "      30% { opacity: 0.95; }\n"
+        "      75% { opacity: 0.85; }\n"
+        "      100% { opacity: 0.0; transform: translate(5px, -11px); }\n"
+        "    }\n"
+        "    @media (prefers-reduced-motion: reduce) {\n"
+        "      .wave-1, .wave-2, .wave-3, .z-1, .z-2, .z-3 { animation: none !important; }\n"
+        "      .z-1, .z-2, .z-3 { opacity: 0.85 !important; }\n"
+        "    }\n"
+        "  ]]></style>\n"
+        '  <g mask="url(#edge-fade)">\n'
+        '    <g class="wave-1">\n'
+        '      <path d="M 0 52 C 140 30, 280 30, 420 52 C 560 74, 700 74, 840 52 C 980 30, 1120 30, 1260 52 C 1400 74, 1540 74, 1680 52 L 1680 96 L 0 96 Z" fill="url(#w1-fill)"/>\n'
+        f'      <path d="M 0 52 C 140 30, 280 30, 420 52 C 560 74, 700 74, 840 52 C 980 30, 1120 30, 1260 52 C 1400 74, 1540 74, 1680 52" fill="none" stroke="url(#w1-stroke)" stroke-width="1.6" stroke-opacity="{w1_sw}"/>\n'
+        "    </g>\n"
+        '    <g class="wave-2">\n'
+        '      <path d="M 0 36 C 140 36, 280 72, 420 72 C 560 72, 700 36, 840 36 C 980 36, 1120 72, 1260 72 C 1400 72, 1540 36, 1680 36 L 1680 96 L 0 96 Z" fill="url(#w2-fill)"/>\n'
+        f'      <path d="M 0 36 C 140 36, 280 72, 420 72 C 560 72, 700 36, 840 36 C 980 36, 1120 72, 1260 72 C 1400 72, 1540 36, 1680 36" fill="none" stroke="url(#w2-stroke)" stroke-width="1.8" stroke-opacity="{w2_sw}"/>\n'
+        "    </g>\n"
+        '    <g class="wave-3">\n'
+        '      <path d="M 0 58 C 140 74, 280 74, 420 58 C 560 42, 700 42, 840 58 C 980 74, 1120 74, 1260 58 C 1400 42, 1540 42, 1680 58 L 1680 96 L 0 96 Z" fill="url(#w3-fill)"/>\n'
+        f'      <path d="M 0 58 C 140 74, 280 74, 420 58 C 560 42, 700 42, 840 58 C 980 74, 1120 74, 1260 58 C 1400 42, 1540 42, 1680 58" fill="none" stroke="url(#w3-stroke)" stroke-width="2" stroke-opacity="{w3_sw}"/>\n'
+        "    </g>\n"
+        f"    {pearls}\n"
+        f"    {stars}\n"
+        "  </g>\n"
+        f"  {_sleepy_cloud(668.0, 54.0, 0.42)}\n"
+        f"  {z_elements}\n"
+        "</svg>\n"
     )
 
 
@@ -395,6 +603,8 @@ def main() -> None:
         "stack-dark.svg": build_stack_svg(font_500),
         "sparkle-divider-light.svg": build_sparkle_divider_svg("light"),
         "sparkle-divider-dark.svg": build_sparkle_divider_svg("dark"),
+        "ribbon-light.svg": build_ribbon_svg("light", font_600),
+        "ribbon-dark.svg": build_ribbon_svg("dark", font_600),
     }
 
     for name, content in outputs.items():
