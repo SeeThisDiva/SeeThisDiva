@@ -34,3 +34,13 @@
   <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=SeeThisDiva&layout=compact&theme=github_dark&hide_border=true" height="150" alt="Top Languages" />
   <img src="https://streak-stats.demolab.com?user=SeeThisDiva&theme=github-dark-blue&hide_border=true" height="150" alt="GitHub Streak" />
 </div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SeeThisDiva/SeeThisDiva/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SeeThisDiva/SeeThisDiva/output/github-snake.svg" />
+    <img alt="Contribution snake" src="https://raw.githubusercontent.com/SeeThisDiva/SeeThisDiva/output/github-snake.svg" />
+  </picture>
+</div>
