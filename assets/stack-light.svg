@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 84" width="100%" role="img" aria-label="Tech stack: Rust, Python, FastAPI, Flask, SQLite, scikit-learn, pytest, Docker, Linux, GitHub Actions">
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1f2328">
+    <!-- Row 1 -->
+    <rect x="0.5" y="6.5" width="83" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="17" cy="22" r="4" fill="#dea584"/>
+    <text x="29" y="26">Rust</text>
+
+    <rect x="94.5" y="6.5" width="97" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="111" cy="22" r="4" fill="#3572A5"/>
+    <text x="123" y="26">Python</text>
+
+    <rect x="202.5" y="6.5" width="103" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="219" cy="22" r="4" fill="#009688"/>
+    <text x="231" y="26">FastAPI</text>
+
+    <rect x="316.5" y="6.5" width="89" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="333" cy="22" r="4" fill="#656d76"/>
+    <text x="345" y="26">Flask</text>
+
+    <rect x="416.5" y="6.5" width="97" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="433" cy="22" r="4" fill="#4ea9e8"/>
+    <text x="445" y="26">SQLite</text>
+
+    <!-- Row 2 -->
+    <rect x="0.5" y="46.5" width="135" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="17" cy="62" r="4" fill="#f89939"/>
+    <text x="29" y="66">scikit-learn</text>
+
+    <rect x="146.5" y="46.5" width="95" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="163" cy="62" r="4" fill="#0a9edc"/>
+    <text x="175" y="66">pytest</text>
+
+    <rect x="252.5" y="46.5" width="97" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="269" cy="62" r="4" fill="#2496ed"/>
+    <text x="281" y="66">Docker</text>
+
+    <rect x="360.5" y="46.5" width="89" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="377" cy="62" r="4" fill="#eab308"/>
+    <text x="389" y="66">Linux</text>
+
+    <rect x="460.5" y="46.5" width="151" height="31" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="477" cy="62" r="4" fill="#2088ff"/>
+    <text x="489" y="66">GitHub Actions</text>
+  </g>
+</svg>
